@@ -11,7 +11,7 @@ const columns = [
 
 export default function App() {
   const [user, setUser] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("taskflow_user") || "null"); } catch { return null; }
+    try { return JSON.parse(localStorage.getItem("SESH-FLOW_user") || "null"); } catch { return null; }
   });
   const [mode, setMode] = useState("login");
   const [authForm, setAuthForm] = useState({ name: "", email: "", password: "" });
@@ -41,16 +41,16 @@ export default function App() {
       const result = await api(`/auth/${mode === "login" ? "login" : "register"}`, {
         method: "POST", body: JSON.stringify(authForm)
       });
-      localStorage.setItem("taskflow_token", result.token);
-      localStorage.setItem("taskflow_user", JSON.stringify(result.user));
+      localStorage.setItem("SESH-FLOW_token", result.token);
+      localStorage.setItem("SESH-FLOW_user", JSON.stringify(result.user));
       setUser(result.user);
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   }
 
   function logout() {
-    localStorage.removeItem("taskflow_token");
-    localStorage.removeItem("taskflow_user");
+    localStorage.removeItem("SESH-FLOW_token");
+    localStorage.removeItem("SESH-FLOW_user");
     setUser(null); setTasks([]); setError("");
   }
 
@@ -101,7 +101,7 @@ export default function App() {
     <main className="auth-page">
       <form className="auth-card" onSubmit={authenticate}>
         <div className="brand-mark"><ClipboardList size={22}/></div>
-        <p className="eyebrow">TASKFLOW WORKSPACE</p>
+        <p className="eyebrow">SESH-FLOW WORKSPACE</p>
         <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
         <p className="muted">Organise your work. Keep your projects moving.</p>
         {mode === "register" && <label>Full name<input required value={authForm.name} onChange={e => setAuthForm({...authForm, name:e.target.value})} placeholder="Your name"/></label>}
@@ -109,7 +109,7 @@ export default function App() {
         <label>Password<input type="password" minLength="8" required value={authForm.password} onChange={e => setAuthForm({...authForm, password:e.target.value})} placeholder="At least 8 characters"/></label>
         {error && <p className="error">{error}</p>}
         <button className="primary full" disabled={busy}>{busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button>
-        <p className="switch">{mode === "login" ? "New to TaskFlow?" : "Already have an account?"} <button type="button" className="link" onClick={() => {setMode(mode === "login" ? "register" : "login");setError("");}}> {mode === "login" ? "Create account" : "Sign in"}</button></p>
+        <p className="switch">{mode === "login" ? "New to SESH-FLOW?" : "Already have an account?"} <button type="button" className="link" onClick={() => {setMode(mode === "login" ? "register" : "login");setError("");}}> {mode === "login" ? "Create account" : "Sign in"}</button></p>
       </form>
     </main>
   );
@@ -117,7 +117,7 @@ export default function App() {
   return (
     <main className="app-shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark"><ClipboardList size={21}/></span><span>TaskFlow</span></div>
+        <div className="brand"><span className="brand-mark"><ClipboardList size={21}/></span><span>SESH-FLOW</span></div>
         <div className="side-label">WORKSPACE</div>
         <div className="side-item active"><Activity size={17}/> Overview</div>
         <div className="side-item"><CheckCircle2 size={17}/> My tasks</div>
